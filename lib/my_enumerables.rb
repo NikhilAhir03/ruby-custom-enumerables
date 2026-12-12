@@ -45,9 +45,9 @@ module Enumerable
     !my_any?(*pattern, &block)
   end
 
-  def my_count(*item)
+  def my_count(*item, &block)
     return my_select { |element| element == item.first }.size unless item.empty?
-    return my_select { |element| yield(element) }.size if block_given?
+    return my_select(&block).size if block
 
     total = 0
     my_each { total += 1 }
